@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Concours Jeunes Investisseurs 2026</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+
+<style>
+.top-banner{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+background:var(--gold);
+color:black;
+z-index:9999;
+overflow:hidden;
+}
+
+.marquee{
+white-space:nowrap;
+display:inline-block;
+animation:scrollText 20s linear infinite;
+padding:12px 0;
+font-weight:700;
+font-size:18px;
+}
+
+/* Icône SVG */
+.star-icon{
+width:18px;
+height:18px;
+margin:0 15px;
+vertical-align:middle;
+}
+
+/* Animation texte */
+@keyframes scrollText{
+from{
+transform:translateX(100%);
+}
+to{
+transform:translateX(-100%);
+}
+}
+
+/* Décaler le contenu du site pour le bandeau */
+body{
+padding-top:60px;
+}
+:root{
+--gold:#d4af37;
+--dark:#0d0d0d;
+--card:#1a1a1a;
+}
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Poppins,sans-serif;
+}
+
+body{
+background:var(--dark);
+color:white;
+scroll-behavior:smooth;
+}
+
+/* HEADER */
+
+header{
+height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:20px;
+
+background-size:cover;
+background-position:center;
+animation:backgroundSlide 15s infinite alternate;
+}
+
+/* Animation des 2 images */
+@keyframes backgroundSlide{
+
+0%{
+background:
+linear-gradient(rgba(0,0,0,.8),rgba(0,0,0,.8)),
+url("https://images.unsplash.com/photo-1556761175-b413da4baf72");
+background-size:cover;
+background-position:center;
+}
+
+100%{
+background:
+linear-gradient(rgba(0,0,0,.8),rgba(0,0,0,.8)),
+url("https://images.unsplash.com/photo-1504384308090-c894fdcc538d");
+background-size:cover;
+background-position:center;
+}
+
+}
+
+header h1{
+font-size:48px;
+color:var(--gold);
+text-transform:uppercase;
+}
+
+header p{
+font-size:20px;
+color:#ccc;
+max-width:800px;
+margin:25px 0;
+}
+
+/* BUTTON */
+
+.btn{
+padding:15px 35px;
+background:var(--gold);
+color:black;
+border:none;
+border-radius:30px;
+font-weight:700;
+cursor:pointer;
+text-decoration:none;
+transition:.3s;
+}
+
+.btn:hover{
+background:white;
+transform:scale(1.05);
+}
+
+/* SECTIONS */
+
+section{
+padding:80px 5%;
+max-width:1200px;
+margin:auto;
+}
+
+.section-title{
+text-align:center;
+font-size:32px;
+color:var(--gold);
+margin-bottom:50px;
+text-transform:uppercase;
+}
+
+/* CARDS */
+
+.cards{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+gap:30px;
+}
+
+.card{
+background:var(--card);
+padding:40px;
+border-radius:15px;
+border:1px solid #333;
+transition:.3s;
+}
+
+.card:hover{
+border-color:var(--gold);
+transform:translateY(-10px);
+}
+
+/* FORM */
+
+form{
+max-width:700px;
+margin:auto;
+background:var(--card);
+padding:40px;
+border-radius:20px;
+}
+
+.form-group{
+margin-bottom:20px;
+}
+
+label{
+display:block;
+margin-bottom:8px;
+color:var(--gold);
+font-size:13px;
+font-weight:600;
+}
+
+input,textarea,select{
+width:100%;
+padding:14px;
+background:#262626;
+border:1px solid #444;
+color:white;
+border-radius:8px;
+}
+
+.hidden{display:none;}
+
+.progress-bar{
+width:100%;
+height:6px;
+background:#333;
+border-radius:10px;
+overflow:hidden;
+margin-bottom:30px;
+}
+
+.progress-fill{
+height:100%;
+width:20%;
+background:var(--gold);
+transition:.4s;
+}
+
+.success{
+text-align:center;
+padding:60px;
+background:var(--card);
+border-radius:20px;
+border:2px solid var(--gold);
+}
+
+footer{
+text-align:center;
+padding:40px;
+background:#050505;
+color:#666;
+}
+/* ===== Icônes SVG ===== */
+.icon{
+width:50px;
+height:50px;
+color:var(--gold);
+margin-bottom:20px;
+}
+
+/* ===== Animation au scroll ===== */
+.fade-in{
+opacity:0;
+transform:translateY(40px);
+transition:all .8s ease;
+}
+
+.fade-in.visible{
+opacity:1;
+transform:translateY(0);
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>Concours Jeunes Investisseurs 2026</h1>
+
+<p style="max-width:800px;margin:25px auto;font-size:20px;line-height:1.6">
+Participez à la première édition du <b>Concours Jeunes Investisseurs</b> et obtenez l’opportunité de faire financer votre projet à hauteur de <b>50 000 FCFA</b>.
+<br><br>
+
+Ce concours vise à soutenir les jeunes porteurs d’idées innovantes et à accompagner l’entrepreneuriat jeune.
+
+<br><br>
+<b>Frais de dossier :</b> 2000 FCFA  
+<br>
+<b>Financement :</b> 50 000 FCFA pour les projets sélectionnés  
+<br>
+<b>Inscription simple et entièrement en ligne.</b>
+</p>
+<a href="#registration" class="btn">S'inscrire maintenant</a>
+</header>
+
+<!-- WHY SECTION -->
+
+<section id="why">
+
+<h2 class="section-title fade-in">Pourquoi nous rejoindre ?</h2>
+
+<div class="cards">
+
+<!-- CARD 1 -->
+<div class="card fade-in">
+
+<svg class="icon" viewBox="0 0 24 24" fill="none">
+<path d="M12 1v22" stroke="currentColor" stroke-width="2"/>
+<path d="M5 6h14" stroke="currentColor" stroke-width="2"/>
+<path d="M5 18h14" stroke="currentColor" stroke-width="2"/>
+</svg>
+
+<h3>Financement Rapide</h3>
+<p>
+Une impulsion financière pour acheter votre premier stock ou matériel et démarrer votre activité.
+</p>
+
+</div>
+
+
+<!-- CARD 2 -->
+<div class="card fade-in">
+
+<svg class="icon" viewBox="0 0 24 24" fill="none">
+<circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/>
+<path d="M2 12h20" stroke="currentColor" stroke-width="2"/>
+</svg>
+
+<h3>Visibilité accrue</h3>
+<p>
+Présentez votre idée à un réseau d’entrepreneurs et bénéficiez d’une forte exposition.
+</p>
+
+</div>
+
+
+<!-- CARD 3 -->
+<div class="card fade-in">
+
+<svg class="icon" viewBox="0 0 24 24" fill="none">
+<path d="M4 4h16v16H4z" stroke="currentColor" stroke-width="2"/>
+<path d="M8 12h8" stroke="currentColor" stroke-width="2"/>
+</svg>
+
+<h3>Mentorat</h3>
+<p>
+Bénéficiez de conseils stratégiques pour structurer et développer votre projet.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- FORM -->
+<section id="registration">
+
+<h2 class="section-title fade-in" id="formTitle">
+Présentez votre projet en 5 min
+</h2>
+
+<div class="progress-bar">
+<div id="progressFill" class="progress-fill"></div>
+</div>
+
+<form id="multiStepForm">
+
+<!-- ================= STEP 1 ================= -->
+<div id="step1">
+
+<h3 class="section-subtitle">Identité et Contact</h3>
+
+<div class="form-group">
+<label>Nom et Prénoms *</label>
+<input type="text" id="nom" required placeholder="Exemple : Jean Kouassi">
+</div>
+
+<div class="form-group">
+<label>Numéro WhatsApp *</label>
+<input type="tel" id="whatsapp" required placeholder="Exemple : 07 00 00 00 00">
+</div>
+
+<div class="form-group">
+<label>Ville *</label>
+<select id="ville" required onchange="toggleVilleAutre()">
+<option value="">Choisir...</option>
+<option>Toumodi</option>
+<option>Yamoussoukro</option>
+<option>Bouaké</option>
+<option>Abidjan</option>
+<option value="autre">Autre</option>
+</select>
+</div>
+
+<div class="form-group hidden" id="villeAutreBox">
+<label>Précisez votre ville</label>
+<input type="text" id="villeAutre" placeholder="Exemple : Daloa">
+</div>
+
+<div class="form-group">
+<label>Sexe *</label>
+<select id="sexe" required>
+<option value="">Choisir...</option>
+<option value="masculin">Masculin</option>
+<option value="feminin">Féminin</option>
+</select>
+</div>
+
+<div class="form-group">
+<label>Âge *</label>
+<input type="number" id="age" required>
+</div>
+
+<div style="display:flex;gap:10px;">
+<button type="button" class="btn" style="width:100%" onclick="nextStep(2)">
+Continuer
+</button>
+</div>
+
+</div>
+
+<!-- ================= STEP 2 ================= -->
+<div id="step2" class="hidden">
+
+<h3 class="section-subtitle">Source d'information</h3>
+
+<div class="form-group">
+<label>Comment avez-vous entendu parler du concours ? *</label>
+
+<select id="source" required>
+<option value="">Choisir...</option>
+<option>Réseaux sociaux</option>
+<option>Bouche à oreille</option>
+<option>Amis</option>
+<option>Autre</option>
+</select>
+</div>
+
+<div style="display:flex;gap:10px;">
+<button type="button" class="btn btn-secondary" onclick="prevStep(1)">
+Retour
+</button>
+
+<button type="button" class="btn" onclick="nextStep(3)">
+Continuer
+</button>
+</div>
+
+</div>
+
+<!-- ================= STEP 3 ================= -->
+<div id="step3" class="hidden">
+
+<h3 class="section-subtitle">Présentation du Projet</h3>
+
+<div class="form-group">
+<label>Nom du projet *</label>
+<input type="text" id="projet" required placeholder="Exemple : Boutique de vêtements">
+</div>
+
+<div class="form-group">
+<label>À quel besoin concret répond votre projet ? *</label>
+<textarea id="besoin" required></textarea>
+</div>
+
+<div class="form-group">
+<label>État du projet *</label>
+<select id="etat" required>
+<option value="">Choisir...</option>
+<option>Simple idée</option>
+<option>Projet lancé mais besoin de financement</option>
+<option>Projet déjà en activité</option>
+</select>
+</div>
+
+<div class="form-group">
+<label>Expérience dans le domaine *</label>
+<textarea id="experience" required></textarea>
+</div>
+
+<div style="display:flex;gap:10px;">
+<button type="button" class="btn btn-secondary" onclick="prevStep(2)">
+Retour
+</button>
+
+<button type="button" class="btn" onclick="nextStep(4)">
+Continuer
+</button>
+</div>
+
+</div>
+
+<!-- ================= STEP 4 ================= -->
+<div id="step4" class="hidden">
+
+<h3 class="section-subtitle">Développement et Financement</h3>
+
+<div class="form-group">
+<label>Comment allez-vous promouvoir ou vendre votre projet ? *</label>
+<textarea id="promotion" required></textarea>
+</div>
+
+<div class="form-group">
+<label>Utilisation des 50 000 FCFA *</label>
+<textarea id="fonds" required></textarea>
+</div>
+
+<div class="form-group">
+<label>Qu'est-ce que votre projet a de plus que les autres ? *</label>
+<textarea id="plusvalue" required></textarea>
+</div>
+
+<div class="form-group">
+<label>Où voyez-vous votre projet dans 1 an ? *</label>
+<textarea id="vision" required></textarea>
+</div>
+
+<div style="display:flex;gap:10px;">
+<button type="button" class="btn btn-secondary" onclick="prevStep(3)">
+Retour
+</button>
+
+<button type="button" class="btn" onclick="nextStep(5)">
+Continuer
+</button>
+</div>
+
+</div>
+
+<!-- ================= STEP 5 ================= -->
+<div id="step5" class="hidden">
+
+<h3 class="section-subtitle">Validation de l'inscription</h3>
+
+<div class="form-group">
+<label>ID Transaction *</label>
+<input type="text" id="txn" required>
+</div>
+
+<p style="font-size:13px;color:#aaa;margin-bottom:20px">
+Après soumission, envoyez votre reçu WhatsApp au :
+<b>+225 07 67 19 29 82</b>
+</p>
+
+<button type="submit" class="btn" style="width:100%">
+Envoyer ma candidature
+</button>
+
+</div>
+
+</form>
+
+<div id="successMessage" class="hidden success">
+<h2 style="color:var(--gold)">🎉 Dossier reçu !</h2>
+
+<p style="margin:20px 0">
+Numéro dossier :
+<b id="numDossier" style="color:var(--gold);font-size:28px"></b>
+</p>
+
+<p>Envoyez votre reçu WhatsApp au :</p>
+<p style="margin-top:10px;font-weight:bold">
++225 07 67 19 29 82
+</p>
+
+<button class="btn" style="margin-top:30px" onclick="location.reload()">
+Quitter
+</button>
+</div>
+
+</section>
+
+<footer>
+© 2026 Concours Jeunes Investisseurs
+</footer>
+
+<script>
+
+let current = 1;
+const totalSteps = 5;
+
+/* Validation intelligente */
+function validateStep(){
+
+let stepDiv = document.getElementById("step"+current);
+let inputs = stepDiv.querySelectorAll("input, textarea, select");
+
+for(let i of inputs){
+if(i.hasAttribute("required") && i.value.trim()===""){
+alert("Veuillez remplir tous les champs obligatoires");
+i.focus();
+return false;
+}
+}
+
+return true;
+}
+
+/* Ville autre */
+function toggleVilleAutre(){
+let ville = document.getElementById("ville").value;
+let box = document.getElementById("villeAutreBox");
+
+if(ville === "autre"){
+box.classList.remove("hidden");
+document.getElementById("villeAutre").required = true;
+}else{
+box.classList.add("hidden");
+document.getElementById("villeAutre").required = false;
+}
+}
+
+/* Afficher étape */
+function showStep(step){
+
+for(let i=1;i<=totalSteps;i++){
+let el=document.getElementById("step"+i);
+if(el) el.classList.add("hidden");
+}
+
+let active=document.getElementById("step"+step);
+
+if(active){
+active.classList.remove("hidden");
+
+/* Scroll automatique */
+active.scrollIntoView({
+behavior:"smooth",
+block:"start"
+});
+}
+
+document.getElementById("progressFill").style.width =
+(step*(100/totalSteps)) + "%";
+
+current = step;
+}
+
+/* Navigation */
+function nextStep(step){
+if(!validateStep()) return;
+showStep(step);
+}
+
+function prevStep(step){
+showStep(step);
+}
+
+/* Soumission finale */
+document.getElementById("multiStepForm").onsubmit=function(e){
+
+e.preventDefault();
+
+if(!validateStep()) return;
+
+let id = "JI-2026-" + Math.floor(1000 + Math.random()*9000);
+
+document.getElementById("multiStepForm").classList.add("hidden");
+document.getElementById("successMessage").classList.remove("hidden");
+
+document.getElementById("numDossier").innerText = id;
+
+confetti({
+particleCount:150,
+spread:70,
+origin:{y:0.6}
+});
+};
+
+/* Animation scroll */
+const observer = new IntersectionObserver((entries)=>{
+entries.forEach(entry=>{
+if(entry.isIntersecting){
+entry.target.classList.add("visible");
+}
+});
+},{
+threshold:0.1
+});
+
+window.addEventListener("load", ()=>{
+document.querySelectorAll(".fade-in").forEach(el=>{
+observer.observe(el);
+});
+});
+
+
+</script>
+
+</body>
+</html>
